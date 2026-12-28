@@ -12,6 +12,15 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.  
  */
 export default defineConfig({
+  // Tempo maximo para cada teste completo (30 segundo é o padrao)
+  timeout: 60_000,
+
+  // Tempo maximo para assertions ( toBeVisible(), toContains(), toContainsText(), toHaveText(), etc) 5 segundos é o padrao
+  expect: {
+    timeout: 5_000,
+  },
+
+
   testDir: './playwright/e2e',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -29,7 +38,14 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
+
+    //Tempo maximo para acoes interativas como click(), fill(), etc
+    //Quando o valor for 0, o playwright nao vai esperar pela acao.
+    actionTimeout: 5000,
+
+    //Tempo maximo para navegacao (goto(), reload(), waitUntil(), etc)
+    navigationTimeout: 10_000,
   },
 
   /* Configure projects for major browsers */
